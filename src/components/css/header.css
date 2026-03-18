@@ -1,25 +1,173 @@
 .header {
-  border-bottom: 1px solid #eee;
-  padding: 20px 0;
-  a,span{
-    cursor: pointer;
-      text-decoration: none;
-      color: black;
-  }
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 0;
+  background: var(--bg-primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header a,
+.header span {
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.header a:hover {
+  opacity: 0.7;
 }
 
 .header-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  gap: 30px;
+}
+
+.header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  min-width: 120px;
+  margin: 0;
 }
 
 .nav {
   display: flex;
-  gap: 20px;
+  gap: 28px;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--text-primary);
+  transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+  width: 100%;
 }
 
 .actions {
   display: flex;
-  gap: 15px;
+  gap: 16px;
+  align-items: center;
+  min-width: 100px;
+  justify-content: flex-end;
+}
+
+.actions span {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-width: 200px;
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  flex: 1;
+  padding: 4px 0;
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.search-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actions span:hover {
+  transform: scale(1.1);
+}
+
+/* Dark mode  */
+[data-theme="dark"] .header {
+  box-shadow: 0 1px 3px rgba(255, 255, 255, 0.05);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .header-content {
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .nav a {
+    font-size: 0.85rem;
+  }
+
+  .header h2 {
+    font-size: 1.2rem;
+    min-width: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .header-content {
+    padding: 0 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .header h2 {
+    font-size: 1rem;
+    order: 1;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .actions {
+    justify-content: space-between;
+    min-width: auto;
+    flex: 1;
+  }
+
+  .actions span {
+    font-size: 1.1rem;
+  }
 }

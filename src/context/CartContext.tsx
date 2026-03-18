@@ -1,10 +1,13 @@
-import { createContext, useContext, useState, ReactNode, useEffect } from "react";
+// CartContext.tsx
+import { createContext, useContext , useState, useEffect, type ReactNode } from "react";
 
-interface CartItem {
+// 🔹 Types
+export interface CartItem {
   id: number;
   name: string;
   price: number;
   quantity: number;
+  thumbnail: string;
   size?: string;
   color?: string;
 }
@@ -12,70 +15,73 @@ interface CartItem {
 interface CartContextType {
   cartItems: CartItem[];
   addToCart: (item: CartItem) => void;
-  removeFromCart: (id: number) => void;
-  updateQuantity: (id: number, quantity: number) => void;
+  removeFromCart: (item: Pick<CartItem, "id" | "size" | "color">) => void;
+  updateQuantity: (item: Pick<CartItem, "id" | "size" | "color">, quantity: number) => void;
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
 }
 
-const CartContext = createContext<CartContextType | undefined>(undefined);
+// 🔹 Context
+const CartContext = createContext<CartContextType | null>(null);
 
+// 🔹 Provider
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
-  // Load cart from localStorage on mount
+  // Load from localStorage
   useEffect(() => {
-    const stored = localStorage.getItem("cart");
-    if (stored) setCartItems(JSON.parse(stored));
+    try {
+      const stored = localStorage.getItem("cart");
+      if (stored) {
+        setCartItems(JSON.parse(stored));
+      }
+    } catch (error) {
+      console.error("Failed to parse cart from localStorage", error);
+    }
   }, []);
 
-  // Save cart to localStorage whenever it changes
+  // Save to localStorage
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  // Add to cart logic
+  // Helper: compare items including variants
+  const isSameItem = (a: CartItem, b: Pick<CartItem, "id" | "size" | "color">) =>
+    a.id === b.id && a.size === b.size && a.color === b.color;
+
+  // Add to cart
   const addToCart = (item: CartItem) => {
     setCartItems((prev) => {
-      // Check if same product + same variant exists
-      const exist = prev.find(
-        (i) =>
-          i.id === item.id &&
-          i.size === item.size &&
-          i.color === item.color
-      );
-
-      if (exist) {
-        // Merge quantity
+      const existing = prev.find((i) => isSameItem(i, item));
+      if (existing) {
         return prev.map((i) =>
-          i.id === item.id && i.size === item.size && i.color === item.color
-            ? { ...i, quantity: i.quantity + item.quantity }
-            : i
+          isSameItem(i, item) ? { ...i, quantity: i.quantity + item.quantity } : i
         );
       }
-
-      // Add new item
       return [...prev, item];
     });
   };
 
-  const removeFromCart = (id: number) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
+  // Remove from cart
+  const removeFromCart = (item: Pick<CartItem, "id" | "size" | "color">) => {
+    setCartItems((prev) => prev.filter((i) => !isSameItem(i, item)));
   };
 
-  const updateQuantity = (id: number, quantity: number) => {
+  // Update quantity
+  const updateQuantity = (item: Pick<CartItem, "id" | "size" | "color">, quantity: number) => {
+    if (quantity <= 0) return;
     setCartItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, quantity } : item
-      )
+      prev.map((i) => (isSameItem(i, item) ? { ...i, quantity } : i))
     );
   };
 
+  // Clear cart
   const clearCart = () => setCartItems([]);
 
-  const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
-  const totalPrice = cartItems.reduce((acc, item) => acc + item.quantity * item.price, 0);
+  // Totals
+  const totalItems = cartItems.reduce((acc, i) => acc + i.quantity, 0);
+  const totalPrice = cartItems.reduce((acc, i) => acc + i.price * i.quantity, 0);
 
   return (
     <CartContext.Provider
@@ -94,9 +100,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
-// Custom hook
+// 🔹 Hook
 export const useCart = () => {
   const context = useContext(CartContext);
-  if (!context) throw new Error("useCart must be used within CartProvider");
+  if (!context) {
+    throw new Error("useCart must be used within a CartProvider");
+  }
   return context;
 };

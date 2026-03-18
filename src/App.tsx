@@ -1,12 +1,8 @@
 import AppRouter from "./router/AppRouter";
-import { CartProvider } from "./context/CartContext";
+import "./App.css";
 
-const App = () => {
-  return (
-    <CartProvider>
-      <AppRouter />
-    </CartProvider>
-  );
-};
+function App() {
+  return <AppRouter />;
+}
 
 export default App;

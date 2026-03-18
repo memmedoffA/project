@@ -1,23 +1,251 @@
-# React + TypeScript + Vite
+# MiniShop - Fashion E-Commerce Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, fully responsive fashion e-commerce frontend application built with React 18+, TypeScript, and Vite. Features a complete shopping experience with cart management, product filtering, dark mode, and comprehensive styling.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Core Features
+- ✅ **Responsive Design** - Mobile-first, works on all devices (480px to 4K)
+- ✅ **Dark Mode** - Full dark/light theme support with localStorage persistence
+- ✅ **Shopping Cart** - Add, remove, update quantities - persists to localStorage
+- ✅ **Wishlist** - Save favorite items with visual indicators
+- ✅ **Product Details** - Size, color selection with dynamic quantity control
+- ✅ **Error Handling** - User-friendly error messages with retry functionality
+- ✅ **Loading States** - Visual feedback during data fetch
+- ✅ **Category Filtering** - Browse products by category with sorting options
 
-## React Compiler
+### Technical Excellence
+- TypeScript for type-safe development
+- React Router v6 for SPA navigation
+- Context API for state management (Cart & Wishlist)
+- Axios for API integration
+- CSS Variables for theme switching
+- Accessible WCAG components
+- Print-ready styles
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## 🚀 Quick Start
 
-Note: This will impact Vite dev & build performances.
+### Prerequisites
+- Node.js 16+ and npm
 
-## Expanding the ESLint configuration
+### Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Clone or navigate to project
+cd project
 
-```js
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Application runs at http://localhost:5173
+```
+
+### Building for Production
+
+```bash
+# Build optimized production bundle
+npm run build
+
+# Preview production build locally
+npm run preview
+```
+
+## 📁 Project Structure
+
+```
+src/
+├── components/
+│   ├── Header.tsx              # Navigation & dark mode toggle
+│   ├── Footer.tsx              # Footer with links
+│   ├── HeroSection.tsx         # Landing banner
+│   ├── BrandBar.tsx            # Featured brands
+│   ├── ProductCard.tsx         # Product card with wishlist
+│   ├── ProductGrid.tsx         # Responsive product grid
+│   ├── Layout.tsx              # Main layout wrapper
+│   └── css/                    # Component-specific styles
+├── pages/
+│   ├── HomePage.tsx            # Landing page
+│   ├── CategoryPage.tsx        # Category with filters
+│   ├── ProductDetailPage.tsx   # Product details with variants
+│   └── CartPage.tsx            # Shopping cart
+├── context/
+│   ├── CartContext.tsx         # Cart state management
+│   └── WishlistContext.tsx     # Wishlist state management
+├── api/
+│   ├── endpoints.ts            # API endpoint constants
+│   └── productApi.ts           # API calls
+├── styles/
+│   ├── ProductDetail.css       # Product page styling
+│   ├── Cart.css                # Cart page styling
+│   ├── Category.css            # Category page styling
+│   ├── Home.css                # Home page styling
+│   └── Footer.css              # Footer styling
+├── router/
+│   └── AppRouter.tsx           # Route definitions
+├── App.tsx
+├── App.css
+├── main.tsx
+└── index.css                   # Global styles & CSS variables
+```
+
+## 🎨 Styling System
+
+### CSS Variables
+The application uses a comprehensive CSS variable system for theming:
+
+**Light Mode:**
+```css
+--primary-color: #000
+--bg-primary: #fff
+--text-primary: #000
+--accent-color: #f3e5ab
+```
+
+**Dark Mode:**
+```css
+--primary-color: #fff
+--bg-primary: #1a1a1a
+--text-primary: #fff
+--accent-color: #d4af37
+```
+
+### Responsive Breakpoints
+- **Desktop**: 1024px+
+- **Tablet**: 768px - 1023px  
+- **Mobile**: 480px - 767px
+- **Small Mobile**: < 480px
+
+## 🛒 Cart System
+
+### Features
+- Add/remove items
+- Update quantities dynamically
+- Merge duplicate items (same product, size, color)
+- Persistent storage (localStorage)
+- Real-time total calculations
+- Cart badge with item count
+
+### Usage
+```typescript
+const { 
+  cartItems,
+  addToCart,
+  removeFromCart,
+  updateQuantity,
+  clearCart,
+  totalItems,
+  totalPrice 
+} = useCart();
+```
+
+## 💔 Wishlist System
+
+### Features
+- Toggle items (add/remove)
+- Visual heart indicator
+- Persistent storage
+- Easy access from product cards
+
+### Usage
+```typescript
+const { 
+  wishlistItems,
+  toggleWishlist,
+  isInWishlist 
+} = useWishlist();
+```
+
+## 🌐 API Integration
+
+**Base URL:** `https://dummyjson.com`
+
+### Endpoints
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /products?limit=20` | Fetch products |
+| `GET /products/{id}` | Get product details |
+| `GET /products/category/{slug}` | Get products by category |
+| `GET /products/search?q={query}` | Search products |
+| `GET /products/category-list` | List all categories |
+
+## 🌙 Dark Mode
+
+Dark mode is automatically detected from system preferences and can be toggled via the header. Preference is saved to localStorage.
+
+```typescript
+// Toggle theme from any component
+const [theme, setTheme] = useState("light");
+document.documentElement.setAttribute("data-theme", theme);
+localStorage.setItem("theme", theme);
+```
+
+## ♿ Accessibility
+
+- Semantic HTML5 elements
+- ARIA labels where needed  
+- Keyboard navigation support
+- Focus visible indicators
+- Color contrast compliant
+- Screen reader friendly
+
+## 📱 Responsive Design
+
+All components use:
+- CSS Grid with `auto-fill` for flexible layouts
+- Flexbox for alignment
+- `clamp()` for responsive typography
+- Media queries for major breakpoints
+- Touch-friendly button sizes (44px+)
+
+## 🔧 Customization
+
+### Change Brand Name
+Edit in [Header.tsx](src/components/Header.tsx)
+
+### Update Colors
+Edit CSS variables in [index.css](src/index.css)
+
+### Modify API Base URL
+Edit in [endpoints.ts](src/api/endpoints.ts)
+
+### Add More Categories
+Update routes in [AppRouter.tsx](src/router/AppRouter.tsx)
+
+## 📊 Browser Support
+
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+## 🤝 Contributing
+
+1. Create a feature branch
+2. Make your changes
+3. Test on multiple devices
+4. Submit a pull request
+
+## 📝 License
+
+This project is part of an internship program.
+
+## 🎓 Learning Resources
+
+- [React Documentation](https://react.dev)
+- [React Router](https://reactrouter.com)
+- [axios](https://axios-http.com)
+- [CSS Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/--*)
+- [Responsive Web Design](https://web.dev/responsive-web-design-basics/)
+
+---
+
+**Built for:** Fashion E-Commerce Frontend Internship Project  
+**Last Updated:** March 2026
 export default defineConfig([
   globalIgnores(['dist']),
   {

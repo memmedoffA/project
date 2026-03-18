@@ -1,10 +1,68 @@
 .brand-bar {
-  background: black;
-  color: white;
-  padding: 20px 0;
+  background: var(--primary-color);
+  color: var(--bg-primary);
+  padding: 28px 0;
+  margin: 40px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .brand-content {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.brand-content span {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: var(--transition);
+  cursor: default;
+  opacity: 0.8;
+}
+
+.brand-content span:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .brand-bar {
+    padding: 20px 0;
+    margin: 30px 0;
+  }
+
+  .brand-content {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .brand-content span {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-bar {
+    padding: 16px 0;
+    margin: 20px 0;
+  }
+
+  .brand-content {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .brand-content span {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+  }
 }

@@ -1,20 +1,22 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import Layout from "../components/Layout";
 import HomePage from "../pages/HomePage";
 import ProductDetailPage from "../pages/ProductDetailPage";
 import CategoryPage from "../pages/CategoryPage";
-import Header from "../components/Header";
+import CartPage from "../pages/CartPage";
+import SearchPage from "../pages/SearchPage";
 
 const AppRouter = () => {
   return (
-    <Router>
-      <Header /> 
+    <Layout>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/category/:slug" element={<CategoryPage />} />
         <Route path="/product/:id" element={<ProductDetailPage />} />
-        <Route path="/cart" element={<CategoryPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/search" element={<SearchPage />} />
       </Routes>
-    </Router>
+    </Layout>
   );
 };
 
