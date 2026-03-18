@@ -1,0 +1,25 @@
+.header {
+  border-bottom: 1px solid #eee;
+  padding: 20px 0;
+  a,span{
+    cursor: pointer;
+      text-decoration: none;
+      color: black;
+  }
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+}

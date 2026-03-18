@@ -1,0 +1,10 @@
+.brand-bar {
+  background: black;
+  color: white;
+  padding: 20px 0;
+}
+
+.brand-content {
+  display: flex;
+  justify-content: space-between;
+}
